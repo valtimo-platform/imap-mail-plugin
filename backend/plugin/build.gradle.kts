@@ -52,7 +52,7 @@ dependencies {
     // so the plugin has to ship it.
     implementation("org.springframework.boot:spring-boot-starter-mail")
 
-    compileOnly("com.fasterxml.jackson.core:jackson-databind")
+    compileOnly("tools.jackson.core:jackson-databind")
     compileOnly("io.github.oshai:kotlin-logging:$kotlinLoggingVersion")
 
     // Testing
