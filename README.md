@@ -30,6 +30,12 @@ regel die bij je past.
 ./backend/app/dev.sh send new-request  # stuur een e-mail; er verschijnt een dossier
 ```
 
+## Externe plugin
+
+In [`external-plugin/`](external-plugin/README.md) staat een eerste versie van deze plugin als
+Valtimo-app (`ritense.imap-mail`): een losse Node-service die je in GZAC registreert als app. Die
+leest per configuratie een postbus uit via IMAP en start per nieuwe e-mail een dossier.
+
 ## Contact
 
 Klaas Schuijtemaker (Ritense)

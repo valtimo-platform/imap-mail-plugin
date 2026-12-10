@@ -1,0 +1,228 @@
+{
+  "pluginId": "ritense.imap-mail",
+  "version": "0.1.0",
+  "provider": "Ritense",
+  "logo": "logo.svg",
+  "compatibility": {
+    "minGzacVersion": "13.56.0"
+  },
+  "translations": {
+    "en": {
+      "name": "IMAP mail",
+      "description": "Reads a mailbox over IMAP and starts a case for each incoming e-mail.",
+      "config.host.label": "Server",
+      "config.host.tooltip": "Host name of the IMAP server, for example imap.example.com.",
+      "config.protocol.label": "Protocol",
+      "config.protocol.tooltip": "imaps connects over TLS from the start (port 993). imap connects on port 143 and upgrades with STARTTLS when that is enabled. POP3 is not supported by this version.",
+      "config.protocol.options.imaps": "imaps",
+      "config.protocol.options.imap": "imap",
+      "config.port.label": "Port",
+      "config.port.tooltip": "Leave empty to use the standard port of the protocol: 993 for imaps, 143 for imap.",
+      "config.username.label": "Username",
+      "config.username.tooltip": "Usually the full e-mail address of the mailbox.",
+      "config.password.label": "Password",
+      "config.password.tooltip": "Password of the mailbox. Stored encrypted; leave empty on edit to keep the stored password. Microsoft 365 no longer accepts a password for IMAP; this version does not support OAuth2.",
+      "config.startTlsEnable.label": "Use STARTTLS",
+      "config.startTlsEnable.tooltip": "Only for the imap protocol: require STARTTLS, so the password and the mail never cross the network unencrypted. imaps is always encrypted.",
+      "config.folder.label": "Folder",
+      "config.folder.tooltip": "The folder to read, for example INBOX.",
+      "config.postProcessAction.label": "After processing",
+      "config.postProcessAction.tooltip": "What happens to an e-mail once a case has been started for it. Every handled e-mail is also tagged with a keyword when the server allows it, so it is not picked up again.",
+      "config.postProcessAction.options.MARK_READ": "Mark as read",
+      "config.postProcessAction.options.MOVE": "Move to the target folder",
+      "config.postProcessAction.options.DELETE": "Delete",
+      "config.postProcessAction.options.NONE": "Only tag with a keyword",
+      "config.targetFolder.label": "Target folder",
+      "config.targetFolder.tooltip": "Required when handled e-mail is moved. Must differ from the folder that is read; it is created when it does not exist.",
+      "config.maxMessagesPerPoll.label": "Maximum e-mails per round",
+      "config.maxMessagesPerPoll.tooltip": "Limits how many e-mails are handled per round. The rest follow in the next round.",
+      "config.pollIntervalSeconds.label": "Interval in seconds",
+      "config.pollIntervalSeconds.tooltip": "How long to wait after a round before the mailbox is read again. At least 30 seconds.",
+      "config.caseDefinitionKey.label": "Case definition key",
+      "config.caseDefinitionKey.tooltip": "Key of the case definition a case is created in for each e-mail. The active version is used.",
+      "config.processDefinitionKey.label": "Process definition key",
+      "config.processDefinitionKey.tooltip": "Key of the process that is started with the new case. The process must be linked to the case definition.",
+      "config.senderContains.label": "Sender contains",
+      "config.senderContains.tooltip": "Only handle e-mail whose sender address contains this text. Leave empty for all e-mail.",
+      "config.subjectContains.label": "Subject contains",
+      "config.subjectContains.tooltip": "Only handle e-mail whose subject contains this text. Leave empty for all e-mail.",
+      "config.recipientContains.label": "Recipient contains",
+      "config.recipientContains.tooltip": "Only handle e-mail with an address in the To line that contains this text. Addresses in Cc do not count.",
+      "config.host.placeholder": "imap.example.com"
+    },
+    "nl": {
+      "name": "IMAP-mail",
+      "description": "Leest een postbus uit via IMAP en start per binnenkomende e-mail een dossier.",
+      "config.host.label": "Server",
+      "config.host.tooltip": "Hostnaam van de IMAP-server, bijvoorbeeld imap.example.com.",
+      "config.protocol.label": "Protocol",
+      "config.protocol.tooltip": "imaps maakt meteen een TLS-verbinding (poort 993). imap verbindt op poort 143 en schakelt over op STARTTLS als dat aan staat. POP3 wordt in deze versie niet ondersteund.",
+      "config.protocol.options.imaps": "imaps",
+      "config.protocol.options.imap": "imap",
+      "config.port.label": "Poort",
+      "config.port.tooltip": "Laat leeg om de standaardpoort van het protocol te gebruiken: 993 voor imaps, 143 voor imap.",
+      "config.username.label": "Gebruikersnaam",
+      "config.username.tooltip": "Meestal het volledige e-mailadres van de postbus.",
+      "config.password.label": "Wachtwoord",
+      "config.password.tooltip": "Wachtwoord van de postbus. Wordt versleuteld opgeslagen; laat het leeg bij bewerken om het opgeslagen wachtwoord te houden. Microsoft 365 accepteert geen wachtwoord meer voor IMAP; deze versie ondersteunt nog geen OAuth2.",
+      "config.startTlsEnable.label": "STARTTLS gebruiken",
+      "config.startTlsEnable.tooltip": "Alleen voor het protocol imap: STARTTLS is dan verplicht, zodat het wachtwoord en de e-mail nooit onversleuteld over de lijn gaan. imaps is altijd versleuteld.",
+      "config.folder.label": "Map",
+      "config.folder.tooltip": "De map die wordt uitgelezen, bijvoorbeeld INBOX.",
+      "config.postProcessAction.label": "Na verwerking",
+      "config.postProcessAction.tooltip": "Wat er met een e-mail gebeurt zodra er een dossier voor is gestart. Elke verwerkte e-mail krijgt ook een label (keyword) als de server dat toestaat, zodat hij niet opnieuw wordt opgepakt.",
+      "config.postProcessAction.options.MARK_READ": "Als gelezen markeren",
+      "config.postProcessAction.options.MOVE": "Naar de doelmap verplaatsen",
+      "config.postProcessAction.options.DELETE": "Verwijderen",
+      "config.postProcessAction.options.NONE": "Alleen een label (keyword) geven",
+      "config.targetFolder.label": "Doelmap",
+      "config.targetFolder.tooltip": "Verplicht als verwerkte e-mail wordt verplaatst. Moet een andere map zijn dan de map die wordt uitgelezen; wordt aangemaakt als hij nog niet bestaat.",
+      "config.maxMessagesPerPoll.label": "Maximum aantal e-mails per ronde",
+      "config.maxMessagesPerPoll.tooltip": "Begrenst hoeveel e-mails er per ronde worden verwerkt. De rest volgt in de volgende ronde.",
+      "config.pollIntervalSeconds.label": "Interval in seconden",
+      "config.pollIntervalSeconds.tooltip": "Hoe lang er na een ronde wordt gewacht voordat de postbus opnieuw wordt uitgelezen. Minimaal 30 seconden.",
+      "config.caseDefinitionKey.label": "Sleutel dossierdefinitie",
+      "config.caseDefinitionKey.tooltip": "Sleutel van de dossierdefinitie waarin per e-mail een dossier wordt aangemaakt. De actieve versie wordt gebruikt.",
+      "config.processDefinitionKey.label": "Sleutel procesdefinitie",
+      "config.processDefinitionKey.tooltip": "Sleutel van het proces dat met het nieuwe dossier wordt gestart. Het proces moet aan de dossierdefinitie gekoppeld zijn.",
+      "config.senderContains.label": "Afzender bevat",
+      "config.senderContains.tooltip": "Alleen e-mail verwerken waarvan het adres van de afzender deze tekst bevat. Laat leeg voor alle e-mail.",
+      "config.subjectContains.label": "Onderwerp bevat",
+      "config.subjectContains.tooltip": "Alleen e-mail verwerken waarvan het onderwerp deze tekst bevat. Laat leeg voor alle e-mail.",
+      "config.recipientContains.label": "Ontvanger bevat",
+      "config.recipientContains.tooltip": "Alleen e-mail verwerken met een adres in de Aan-regel dat deze tekst bevat. Adressen in de cc tellen niet mee.",
+      "config.host.placeholder": "imap.example.com"
+    }
+  },
+  "permissions": {
+    "capabilities": [
+      "gzac_api"
+    ],
+    "endpoints": [
+      {
+        "method": "GET",
+        "pattern": "/api/v1/case-definition"
+      },
+      {
+        "method": "POST",
+        "pattern": "/api/v1/process-document/operation/new-document-and-start-process"
+      }
+    ]
+  },
+  "configurationSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": [
+      "host",
+      "username",
+      "password",
+      "caseDefinitionKey",
+      "processDefinitionKey"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "host": {
+        "type": "string",
+        "title": "Server",
+        "minLength": 1,
+        "maxLength": 253
+      },
+      "protocol": {
+        "type": "string",
+        "title": "Protocol",
+        "enum": [
+          "imaps",
+          "imap"
+        ],
+        "default": "imaps"
+      },
+      "port": {
+        "type": "integer",
+        "title": "Port",
+        "minimum": 1,
+        "maximum": 65535
+      },
+      "username": {
+        "type": "string",
+        "title": "Username",
+        "minLength": 1,
+        "maxLength": 320
+      },
+      "password": {
+        "type": "string",
+        "title": "Password",
+        "minLength": 1,
+        "x-secret": true
+      },
+      "startTlsEnable": {
+        "type": "boolean",
+        "title": "Use STARTTLS",
+        "default": true
+      },
+      "folder": {
+        "type": "string",
+        "title": "Folder",
+        "default": "INBOX",
+        "maxLength": 255
+      },
+      "postProcessAction": {
+        "type": "string",
+        "title": "After processing",
+        "enum": [
+          "MARK_READ",
+          "MOVE",
+          "DELETE",
+          "NONE"
+        ],
+        "default": "MARK_READ"
+      },
+      "targetFolder": {
+        "type": "string",
+        "title": "Target folder",
+        "maxLength": 255
+      },
+      "maxMessagesPerPoll": {
+        "type": "integer",
+        "title": "Maximum e-mails per round",
+        "default": 25,
+        "minimum": 1,
+        "maximum": 500
+      },
+      "pollIntervalSeconds": {
+        "type": "integer",
+        "title": "Interval in seconds",
+        "default": 300,
+        "minimum": 30,
+        "maximum": 86400
+      },
+      "caseDefinitionKey": {
+        "type": "string",
+        "title": "Case definition key",
+        "minLength": 1,
+        "maxLength": 255
+      },
+      "processDefinitionKey": {
+        "type": "string",
+        "title": "Process definition key",
+        "minLength": 1,
+        "maxLength": 255
+      },
+      "senderContains": {
+        "type": "string",
+        "title": "Sender contains",
+        "maxLength": 320
+      },
+      "subjectContains": {
+        "type": "string",
+        "title": "Subject contains",
+        "maxLength": 998
+      },
+      "recipientContains": {
+        "type": "string",
+        "title": "Recipient contains",
+        "maxLength": 320
+      }
+    }
+  },
+  "actions": []
+}
