@@ -100,7 +100,7 @@ class MailFilterResolverIT : BaseIntegrationTest() {
             .createExecutionQuery()
             .processInstanceId(processInstanceId)
             .activityId("await-mail")
-            .singleResult()
+            .singleResult()!!
             .id
 
     private companion object {

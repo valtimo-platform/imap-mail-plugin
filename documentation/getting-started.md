@@ -6,7 +6,7 @@ to the [handleiding](handleiding.md); for how it works, the
 
 ## Requirements
 
-JDK 21 (see `.java-version`), Docker, and Node 20 or 22 — the frontend refuses to install on
+JDK 21 (see `.java-version`), Docker, and Node 22 — the frontend refuses to install on
 newer Node.
 
 ## Building
