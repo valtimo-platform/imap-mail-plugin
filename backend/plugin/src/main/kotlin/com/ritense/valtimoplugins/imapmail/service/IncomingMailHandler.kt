@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.imapmail.service
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.authorization.annotation.RunWithoutAuthorization
 import com.ritense.plugin.domain.PluginProcessLink
 import com.ritense.valtimoplugins.imapmail.domain.ProcessedMail
@@ -27,6 +26,7 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import jakarta.mail.Message
 import org.springframework.transaction.annotation.Propagation
 import org.springframework.transaction.annotation.Transactional
+import tools.jackson.databind.ObjectMapper
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 

@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.imapmail.client
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.valtimoplugins.imapmail.BaseTest
 import com.ritense.valtimoplugins.imapmail.domain.OAuth2Properties
 import org.assertj.core.api.Assertions.assertThat
@@ -27,6 +26,7 @@ import org.mockito.kotlin.mock
 import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
+import tools.jackson.databind.ObjectMapper
 import java.net.http.HttpClient
 import java.net.http.HttpResponse
 import java.time.Instant

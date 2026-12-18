@@ -16,9 +16,11 @@
 
 package com.ritense.valtimoplugins.imapmail.client
 
-import com.fasterxml.jackson.databind.ObjectMapper
+import com.ritense.valtimo.contract.json.asLongLenient
+import com.ritense.valtimo.contract.json.asTextLenient
 import com.ritense.valtimoplugins.imapmail.domain.OAuth2Properties
 import io.github.oshai.kotlinlogging.KotlinLogging
+import tools.jackson.databind.ObjectMapper
 import java.net.URI
 import java.net.URLEncoder
 import java.net.http.HttpClient
@@ -134,9 +136,9 @@ open class OAuth2TokenClient(
         // presented to the mail server, turning a broken token endpoint into a stream of
         // authentication failures that name the mailbox instead of the endpoint.
         val accessToken =
-            parsed.path("access_token").asText(null)?.takeIf { it.isNotBlank() }
+            parsed.path("access_token").asTextLenient(null)?.takeIf { it.isNotBlank() }
                 ?: throw IllegalStateException("Token response from '${properties.tokenUrl}' has no 'access_token'")
-        val expiresInSeconds = parsed.path("expires_in").asLong(DEFAULT_EXPIRY_SECONDS)
+        val expiresInSeconds = parsed.path("expires_in").asLongLenient(DEFAULT_EXPIRY_SECONDS)
 
         logger.debug { "Obtained an access token for client '${properties.clientId}', valid for ${expiresInSeconds}s" }
         return CachedToken(

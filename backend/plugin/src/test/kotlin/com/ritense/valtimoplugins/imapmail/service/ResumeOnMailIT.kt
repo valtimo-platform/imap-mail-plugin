@@ -16,8 +16,6 @@
 
 package com.ritense.valtimoplugins.imapmail.service
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.databind.node.ObjectNode
 import com.ritense.plugin.domain.PluginProcessLink
 import com.ritense.plugin.service.PluginService
 import com.ritense.plugin.web.rest.request.PluginProcessLinkCreateDto
@@ -43,6 +41,8 @@ import org.operaton.bpm.model.bpmn.Bpmn
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.TestConfiguration
 import org.springframework.context.annotation.Bean
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.databind.node.ObjectNode
 import java.util.Properties
 import java.util.UUID
 import java.util.function.Function
@@ -102,7 +102,7 @@ class ResumeOnMailIT : BaseIntegrationTest() {
             repositoryService
                 .createProcessDefinitionQuery()
                 .deploymentId(deployment.id)
-                .singleResult()
+                .singleResult()!!
                 .id
     }
 
@@ -136,7 +136,7 @@ class ResumeOnMailIT : BaseIntegrationTest() {
             repositoryService
                 .createProcessDefinitionQuery()
                 .deploymentId(deployment.id)
-                .singleResult()
+                .singleResult()!!
                 .id
         val waiting = waitingCaseOf(applicant)
 

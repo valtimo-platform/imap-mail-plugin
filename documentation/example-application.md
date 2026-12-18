@@ -13,7 +13,7 @@ how to reset between runs, and the behaviour worth watching.
 
 - Java 21
 - [Docker (Desktop)](https://www.docker.com/products/docker-desktop/)
-- Node 20 or 22
+- Node 22
 
 ## Start docker
 
